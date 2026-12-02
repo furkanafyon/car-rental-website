@@ -1,0 +1,118 @@
+/* header and footer styles */
+
+body {
+  height: 100%;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+#navcolour,
+#footer-bg-colour {
+  background-color: #085234;
+}
+
+.pagecolour,
+.footercolour {
+  color: #f5c518;
+}
+
+.pagecolour:hover {
+  color: #997b0f;
+}
+
+.text-brand {
+  color: #085234;
+}
+
+/* variables */
+:root {
+  --form-bg: #f7faef;
+  --radius: 10px;
+}
+
+/* form styles*/
+
+#form {
+  width: min(100%, 600px);
+  background-color: var(--form-bg);
+  border-radius: var(--radius);
+  border: 1px solid #085234;
+  padding: 2rem;
+}
+
+#form .error {
+  color: #d6403a;
+}
+
+#form input,
+select,
+textarea {
+  background-color: #fff;
+}
+
+/* ----- Button styles ----- */
+.contact-btn {
+  display: inline-block;
+  background: #0b6f47;
+  color: #f5c518;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: var(--radius);
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.contact-btn:hover {
+  background-color: #085234;
+  color: #f5c518;
+}
+
+/* FAQ styles */
+
+#faq-accordion {
+  --bs-accordion-btn-bg: #f7faef;
+  --bs-accordion-btn-color: #085234;
+  --bs-accordion-active-bg: var(--form-bg);
+  --bs-accordion-active-color: #000;
+  --bs-accordion-bg: #f7faef;
+}
+
+#faq-accordion .accordion-button:hover {
+  background-color: #0b6f47;
+  color: #f5c518;
+}
+
+#faq-accordion .accordion-body {
+  background-color: #f3f3f3;
+}
+
+#faqSearchInput{
+  border:none;
+  border-bottom: 2px solid #0b6f47;
+  padding:1rem;
+}
+
+#faqSearchInput:focus{
+  outline:none;
+}
+
+/* Contact details styles */
+
+.contact-details-list{
+  list-style-type: none;
+  margin-left: 0;
+  padding-left:0;
+}
+
+.contact-card{
+  background-color: #f7faef;
+}
+
