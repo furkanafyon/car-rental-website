@@ -1,0 +1,238 @@
+body {
+    background: #f2f3f4;
+}
+
+#navcolour,
+#footer-bg-colour {
+    background-color: #0d2a51;
+}
+
+.pagecolour {
+    color: white;
+}
+
+.pagecolour:hover {
+    color: #f7aa10;
+}
+
+#navcolour .nav-link.active {
+    color: #f7aa10;
+}
+
+.book-hero {
+    background: #0d2a51;
+    color: white;
+    padding: 42px 0 52px;
+}
+
+.hero-title {
+    font-weight: 800;
+    font-size: 42px;
+}
+
+.hero-text {
+    font-size: 16px;
+}
+
+.trip-box {
+    border-top: 5px solid #f7aa10;
+    background: white;
+    color:#0d2a51;
+    padding: 20px;
+}
+
+.trip-title {
+    margin-bottom: 12px;
+    color: #0d2a51; 
+}
+
+.required {
+    color: #c23829;
+}
+
+.step-number {
+    color: #f7aa10;
+    background:#0d2a51;
+    margin-right: 8px;
+    padding: 4px 10px;
+}
+
+#dropoffBox {
+    display: none;
+}
+
+.book-content {
+    margin-bottom: 40px;
+    margin-top: 30px;
+}
+
+.form-box {
+    padding: 20px;
+    border-top: 4px solid #f7aa10;
+    margin-bottom: 18px;
+    background: white;
+}
+
+.form-box h2 {
+    color: #0d2a51;
+    margin-bottom: 18px;
+}
+
+.car-card {
+    cursor: pointer;
+    border: 2px solid #b7b8ba;
+    text-align: center;
+    overflow: hidden;
+}
+
+.car-card .card-img-top {
+    height: 160px;
+    object-fit: contain;
+    padding: 8px;
+    background: white;
+}
+
+.car-card .card-body {
+        position: relative;
+        background: inherit;
+    }
+
+.car-card:hover {
+    border-color: #0d2a51;
+}
+
+.car-badge { 
+    background: #0d2a51;
+    color: #f7aa10;
+}
+
+.car-name {
+    display: block;
+    font-weight: 650;
+    color: #0d2a51;
+    margin-top: 6px;
+}
+
+.car-price {
+    display: block;
+    font-size: 20px;
+    font-weight: 500;
+    color: #0d2a51;
+    margin-top: 6px;
+}
+
+.btn-check:checked + .car-card {
+    background: #fef8ea;
+    border: 3px solid #f7aa10;
+}
+
+.filter-btn {
+    margin: 2px;
+    color:#0d2a51;
+    padding: 5px 14px;
+    cursor: pointer;
+    background: white;
+    border: 2px solid #0d2a51;
+}
+
+.filter-btn:hover {
+    color: #f7aa10;
+    background: #0d2a51;
+}
+
+.extra-box {
+    padding: 12px 12px 12px 36px;
+    border: 1px solid #e7e9ed;
+}
+
+
+.summary-card {
+    overflow: hidden;
+    border: none;
+}
+
+.summary-card .card-header {
+    color: #f7aa10;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 15px 20px;
+    background: #0d2a51;
+}
+
+
+.price-list li {
+    justify-content: space-between;
+    display: flex;
+}
+
+#summaryTotal {
+    color:#0d2a51;
+}
+
+
+.btn-book {
+    font-size: 18px;
+    font-weight: 680;
+    color: #0d2a51;
+    background: #f7aa10;
+    border: none;
+    padding: 14px;
+    width: 100%;
+}
+
+.btn-book:hover {
+    color: #0d2a51;
+    background: #db9005;
+}
+
+
+#thanksMessage {
+    display: none;
+}
+
+.requirements {
+    border-top-color: #0d2a51;
+}
+
+.requirements li {
+    margin-bottom: 6px;
+}
+
+#car1Image {transform: scale(1.2);}
+#car2Image {transform: translate(0px, -6px) scale(1.1); }
+#car3Image {transform: translate(0px, -6px) scale(1.4); }
+#car4Image {transform: scale(1.0);}
+#car6Image {transform: translate(0px, -7px) scale(1.1); }
+#car7Image {transform: scale(1.9); }
+#car9Image {transform: scale(1.6); }
+#car10Image {transform: translate(-14px, -11px) scale(1.2); }
+#car11Image {transform: translate(0px, 7px) scale(1.8); } 
+#car12Image {transform: scale(1.9); }
+#car13Image {transform: translate(0px, 5px) scale(1.1); }
+#car14Image {transform: translate(9px, -5px) scale(1.3); }
+#car15Image {transform: scale(1.05); }
+
+
+@media (max-width: 576px) {
+    .hero-title {
+        font-size: 28px;
+    }
+
+    .book-hero {
+        padding: 25px 0 30px;
+    }
+
+    .trip-box,
+    .form-box {
+        padding: 15px;
+    }
+
+    .car-card .card-img-top {
+        height: 120px;
+    }
+
+    
+
+}
+
+
