@@ -1,69 +1,558 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Car Rental online shop" />
-    <title>Car Rental</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
-      crossorigin="anonymous"
-    />
-    <link rel="stylesheet" href="../styles/styles.css" />
-  </head>
-  <body>
-    <header>
-      <nav class="navbar navbar-expand-lg d-flex flex-row mb-3" id="navcolour">
-        <div class="container-fluid">
-          <a class="navbar-brand pagecolour" href="../index.html">Car Rental</a>
-          <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarNavAltMarkup"
-            aria-controls="navbarNavAltMarkup"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-            <div class="navbar-nav">
-              <a
-                class="nav-link pagecolour"
-                aria-current="page"
-                href="../index.html"
-                >Home</a
-              >
-              <a class="nav-link pagecolour" href="./cars.html">Cars</a>
-              <a class="nav-link pagecolour" href="./book.html">Book</a>
-              <a class="nav-link pagecolour" href="./contact.html"
-                >Contact Us</a
-              >
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+        <title>Hire a Car Now. It's easier than making a sandwich | Capefurma</title>
+        <meta name="description" content="Hire a car in Ireland. Choose a car, pick the car up at our branch or find the car at drop point, and drive on Dublin streets.">
+        <meta name="keywords" content="rental car Ireland, hire a car, book a car, Dublin Airport Car Rental,Belfast,Dublin Car">
+        <meta name="author" content="Furkan Afyon">
+
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+        
+        <link rel="stylesheet" href="../styles/styles.css">
+        
+        <link rel="stylesheet" href="../styles/booking.css">
+
+        
+    </head>
+
+
+    <body>
+
+        <nav class="navbar navbar-expand-lg d-flex flex-row" id="navcolour" data-bs-theme="dark">
+            <div class="container-fluid">
+                <a class="navbar-brand pagecolour" href="../index.html">Capefurma</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav">
+                    <a class="nav-link pagecolour" href="../index.html">Home</a>
+                    <a class="nav-link pagecolour" href="./cars.html">Cars</a>
+                    <a class="nav-link pagecolour active" aria-current="page" href="./book.html">Book</a>
+                    <a class="nav-link pagecolour" href="./contact.html">Contact Us</a>
+                </div>
             </div>
-          </div>
         </div>
-      </nav>
-    </header>
+        </nav>
+                
 
-    <main>
-      <h1>BOOK</h1>
-    </main>
+        <main>
 
-    <footer
-      class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top"
-      id="footercolour"
-    >
-      <div class="col-md-4 d-flex align-items-center">
-        <span class="mb-3 mb-md-0 pagecolour">© 2026 Car Rental</span>
-      </div>
-    </footer>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
-      crossorigin="anonymous"
-    ></script>
-  </body>
+            <form id="bookingForm" onchange="updatePrice()" onsubmit="checkBooking(event)" novalidate>
+
+            <section class="book-hero">
+                <div class="container-fluid px-3 px-lg-5">
+                    <h1 class="hero-title">Hire a car today!</h1>
+                    <p class="hero-text">It only takes 5 minutes, less than waiting for a Dublin bus.</p>
+                
+                <div class="trip-box rounded-4 shadow">
+                <h2 class="h5 trip-title"><span class="step-number rounded-circle">1</span> Where and when?</h2>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label for="pickupLocation" class="form-label">Pick-up Location <span class="required">*</span></label>
+                        <select id="pickupLocation" class="form-select" required>
+                        <option value="">Select pickup location</option>
+                        <option value="Dublin Airport">Dublin Airport</option>
+                        <option value="Dublin City">Dublin City</option>
+                        <option value="Cork">Cork</option>
+                        <option value="Wicklow">Wicklow</option>
+                        <option value="Belfast">Belfast</option>
+                        <option value="Galway">Galway</option>
+                        <option value="Limerick">Limerick</option>
+                </select>
+                <div class="invalid-feedback" id="pickupLocationError"></div>
+
+                <div class="form-check mt-2">
+                    <input class="form-check-input" type="checkbox" id="sameLocationReturn" onchange="toggleDropoff()" checked>
+                    <label class="form-check-label small" for="sameLocationReturn">Return the car to the Pickup Location.</label>
+                </div>
+                </div>
+
+
+                <div class = "col-md-6" id="dropoffBox">
+                    <label for="dropoffLocation" class="form-label">Drop-off location<span class="required">*</span></label>
+                        <select id="dropoffLocation" class="form-select">
+                        <option value="">Select Return location</option>
+                        <option value="Dublin Airport">Dublin Airport</option>
+                        <option value="Dublin City">Dublin City</option>
+                        <option value="Cork">Cork</option>
+                        <option value="Wicklow">Wicklow</option>
+                        <option value="Belfast">Belfast</option>
+                        <option value="Galway">Galway</option>
+                        <option value="Limerick">Limerick</option>
+                        </select>
+                    <div class="form-text">A &euro;25 one way fee is added.</div>
+                    <div class="invalid-feedback" id="dropoffLocationError"></div>
+                </div>
+
+                <div class="w-100 m-0"></div>
+
+                <div class="col-6 col-lg-3">
+                    <label for="pickupDate" class="form-label">Pick-up date <span class="required">*</span></label>
+                    <input type="date" id="pickupDate" class="form-control" required>
+                    <div class="invalid-feedback" id="pickupDateError"></div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <label for="pickupTime" class="form-label">Pick-up Time <span class="required">*</span></label>
+                    <select id="pickupTime" class="form-select" required>
+                        <option value="">Pick-up Time</option>
+                        <option value="06:00">06:00</option>
+                        <option value="07:00">07:00</option>
+                        <option value="08:00">08:00</option>
+                        <option value="09:00">09:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="12:00">12:00</option>
+                        <option value="13:00">13:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="15:00">15:00</option>
+                        <option value="16:00">16:00</option>
+                        <option value="17:00">17:00</option>
+                        <option value="18:00">18:00</option>
+                        <option value="19:00">19:00</option>
+                        <option value="20:00">20:00</option>
+                        <option value="21:00">21:00</option>
+                        <option value="22:00">22:00</option>
+                        <option value="23:00">23:00</option>
+                        <option value="00:00">00:00</option>
+                        </select>
+                        <div class="invalid-feedback" id="pickupTimeError"></div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <label for="dropoffDate" class="form-label">Drop-off date <span class="required">*</span></label>
+                    <input type="date" id="dropoffDate" class="form-control" required>
+                    <div class="invalid-feedback" id="dropoffDateError"></div>
+                </div>
+
+                    <div class="col-6 col-lg-3">
+                    <label for="dropoffTime" class="form-label">Drop-off Time <span class="required">*</span></label>
+                    <select id="dropoffTime" class="form-select" required>
+                    <option value="">Drop-off Time</option>
+                        <option value="06:00">06:00</option>
+                        <option value="07:00">07:00</option>
+                        <option value="08:00">08:00</option>
+                        <option value="09:00">09:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="12:00">12:00</option>
+                        <option value="13:00">13:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="15:00">15:00</option>
+                        <option value="16:00">16:00</option>
+                        <option value="17:00">17:00</option>
+                        <option value="18:00">18:00</option>
+                        <option value="19:00">19:00</option>
+                        <option value="20:00">20:00</option>
+                        <option value="21:00">21:00</option>
+                        <option value="22:00">22:00</option>
+                        <option value="23:00">23:00</option>
+                        <option value="00:00">00:00</option>
+                        </select>
+                        <div class="invalid-feedback" id="dropoffTimeError"></div>
+                </div>
+
+</div>
+</div>
+                </div>
+                </section>
+
+                
+
+
+                <div class="container-fluid px-3 px-lg-5 book-content">
+        <div class="row g-4">
+
+            <div class="col-lg-8">
+
+                <section class="form-box rounded-4 shadow-sm">
+
+                    <h2 class="h4"><span class="step-number rounded-circle">2</span> Choose a car</h2>
+
+                    <div class="mb-3">
+                        <button type="button" class="filter-btn rounded-pill" onclick="filterCars('all')">All cars</button>
+                        <button type="button" class="filter-btn rounded-pill" onclick="filterCars('small')">Small</button>
+                        <button type="button" class="filter-btn rounded-pill" onclick="filterCars('suv')">SUV</button>
+                        <button type="button" class="filter-btn rounded-pill" onclick="filterCars('van')">Van</button>
+                        <button type="button" class="filter-btn rounded-pill" onclick="filterCars('luxury')">Luxury</button>
+                        <button type="button" class="filter-btn rounded-pill" onclick="filterCars('electric')">Electric</button>
+                        <button type="button" class="filter-btn rounded-pill" onclick="filterCars('sports')">Sports</button>
+                    </div>
+
+                    
+
+                    <div class="row g-3">
+                        
+                    <div class="col-sm-6 col-xl-4 car-option" data-type="small">
+                        <input type="radio" class="btn-check" name="car" id="car1" value="Toyota Corolla Hybrid" data-price="45" required>
+                        <label class="card car-card rounded-3" for="car1">
+                            <img src="../assets/images/toyota-hybrid-hatchback.webp" id="car1Image" class="card-img-top" alt="Silver Toyota Corolla Hybrid" loading="lazy">
+                            <span class="card-body">
+                                <span class="badge car-badge">Compact</span>
+                                <span class="car-name">Toyota Corolla Hybrid</span>
+                                <small class="text-muted d-block">or similar</small>
+                                <span class="car-price">&euro;45<small>/day</small></span>
+                            </span>
+                        </label>
+                    </div>
+
+
+                    <div class="col-sm-6 col-xl-4 car-option" data-type="small">
+                        <input type="radio" class="btn-check" name="car" id="car2" value="Volkswagen Golf" data-price="42" required>
+                        <label class="card car-card rounded-3" for="car2">
+                            <img src="../assets/images/vw-golf.jpg" id="car2Image" class="card-img-top" alt="Volkswagen Golf" loading="lazy">
+                            <span class="card-body">
+                                <span class="badge car-badge">Compact</span>
+                                <span class="car-name">Volkswagen Golf</span>
+                                <small class="text-muted d-block">or similar</small>
+                                <span class="car-price">&euro;42<small>/day</small></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="col-sm-6 col-xl-4 car-option" data-type="suv">
+                        <input type="radio" class="btn-check" name="car" id="car3" value="Toyota C-HR Hybrid" data-price="58" required>
+                        <label class="card car-card rounded-3" for="car3">
+                            <img src="../assets/images/toyota-chr-2.jpg" id="car3Image" class="card-img-top" alt="Toyota C-HR Hybrid" loading="lazy">
+                            <span class="card-body">
+                                <span class="badge car-badge">SUV</span>
+                                <span class="car-name">Toyota C-HR Hybrid</span>
+                                <small class="text-muted d-block">or similar</small>
+                                <span class="car-price">&euro;58<small>/day</small></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="col-sm-6 col-xl-4 car-option" data-type="suv">
+                        <input type="radio" class="btn-check" name="car" id="car4" value="Hyundai Tucson" data-price="62" required>
+                        <label class="card car-card rounded-3" for="car4">
+                            <img src="../assets/images/hyundai-tucson2.jpeg" id="car4Image" class="card-img-top" alt="Hyundai Tucson" loading="lazy">
+                            <span class="card-body">
+                                <span class="badge car-badge">SUV</span>
+                                <span class="car-name">Hyundai Tucson</span>
+                                <small class="text-muted d-block">or similar</small>
+                                <span class="car-price">&euro;62<small>/day</small></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="col-sm-6 col-xl-4 car-option" data-type="suv">
+                        <input type="radio" class="btn-check" name="car" id="car5" value="Kia Sportage" data-price="55" required>
+                        <label class="card car-card rounded-3" for="car5">
+                            <img src="../assets/images/kia-sportage.webp" id="car5Image" class="card-img-top" alt="Kia Sportage" loading="lazy">
+                            <span class="card-body">
+                                <span class="badge car-badge">SUV</span>
+                                <span class="car-name">Kia Sportage</span>
+                                <small class="text-muted d-block">or similar</small>
+                                <span class="car-price">&euro;55<small>/day</small></span>
+                            </span>
+                        </label>
+                    </div>
+                    
+                    <div class="col-sm-6 col-xl-4 car-option" data-type="luxury">
+                        <input type="radio" class="btn-check" name="car" id="car6" value="BMW 320i" data-price="89" required>
+                        <label class="card car-card rounded-3" for="car6">
+                            <img src="../assets/images/bmw320i.jpeg" id="car6Image" class="card-img-top" alt="BMW 320i" loading="lazy">
+                            <span class="card-body">
+                                <span class="badge car-badge">Luxury</span>
+                                <span class="car-name">BMW 320i</span>
+                                <small class="text-muted d-block">or similar</small>
+                                <span class="car-price">&euro;89<small>/day</small></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="col-sm-6 col-xl-4 car-option" data-type="luxury">
+                        <input type="radio" class="btn-check" name="car" id="car7" value="Mercedes Benz A180" data-price="79" required>
+                        <label class="card car-card rounded-3" for="car7">
+                            <img src="../assets/images/mercedes-benz-a180.png" id="car7Image" class="card-img-top" alt="Mercedes Benz A180" loading="lazy">
+                            <span class="card-body">
+                                <span class="badge car-badge">Luxury</span>
+                                <span class="car-name">Mercedes Benz A 180</span>
+                                <small class="text-muted d-block">or similar</small>
+                                <span class="car-price">&euro;79<small>/day</small></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="col-sm-6 col-xl-4 car-option" data-type="luxury">
+                        <input type="radio" class="btn-check" name="car" id="car8" value="Audi Q5 Quattro" data-price="110" required>
+                        <label class="card car-card rounded-3" for="car8">
+                            <img src="../assets/images/audi-q5-quatro.png" id="car8Image" class="card-img-top" alt="Audi Q5 Quattro" loading="lazy">
+                            <span class="card-body">
+                                <span class="badge car-badge">Luxury</span>
+                                <span class="car-name">Audi Q5 Quattro</span>
+                                <small class="text-muted d-block">or similar</small>
+                                <span class="car-price">&euro;110<small>/day</small></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="col-sm-6 col-xl-4 car-option" data-type="electric">
+                        <input type="radio" class="btn-check" name="car" id="car9" value="Tesla Model 3" data-price="85" required>
+                        <label class="card car-card rounded-3" for="car9">
+                            <img src="../assets/images/tesla-model3.png" id="car9Image" class="card-img-top" alt="Tesla Model 3" loading="lazy">
+                            <span class="card-body">
+                                <span class="badge car-badge">Electric</span>
+                                <span class="car-name">Tesla Model 3</span>
+                                <small class="text-muted d-block">or similar</small>
+                                <span class="car-price">&euro;85<small>/day</small></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="col-sm-6 col-xl-4 car-option" data-type="electric">
+                        <input type="radio" class="btn-check" name="car" id="car10" value="Volkswagen ID4" data-price="75" required>
+                        <label class="card car-card rounded-3" for="car10">
+                            <img src="../assets/images/vw-id4.png" id="car10Image" class="card-img-top" alt="Volkswagen ID4" loading="lazy">
+                            <span class="card-body">
+                                <span class="badge car-badge">Electric</span>
+                                <span class="car-name">Volkswagen ID.4</span>
+                                <small class="text-muted d-block">or similar</small>
+                                <span class="car-price">&euro;75<small>/day</small></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="col-sm-6 col-xl-4 car-option" data-type="electric">
+                        <input type="radio" class="btn-check" name="car" id="car11" value="Nissan Leaf" data-price="50" required>
+                        <label class="card car-card rounded-3" for="car11">
+                            <img src="../assets/images/nissanleaf.png" id="car11Image" class="card-img-top" alt="Nissan Leaf" loading="lazy">
+                            <span class="card-body">
+                                <span class="badge car-badge">Electric</span>
+                                <span class="car-name">Nissan Leaf</span>
+                                <small class="text-muted d-block">or similar</small>
+                                <span class="car-price">&euro;50<small>/day</small></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="col-sm-6 col-xl-4 car-option" data-type="sports">
+                        <input type="radio" class="btn-check" name="car" id="car12" value="Ford Mustang GT Convertible" data-price="140" required>
+                        <label class="card car-card rounded-3" for="car12">
+                            <img src="../assets/images/mustang-convertible.jpg" id="car12Image" class="card-img-top" alt="Ford Mustang GT Convertible" loading="lazy">
+                            <span class="card-body">
+                                <span class="badge car-badge">Sports</span>
+                                <span class="car-name">Ford Mustang GT Convertible</span>
+                                <small class="text-muted d-block">or similar</small>
+                                <span class="car-price">&euro;140<small>/day</small></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="col-sm-6 col-xl-4 car-option" data-type="van">
+                        <input type="radio" class="btn-check" name="car" id="car13" value="Ford Transit Custom" data-price="70" required>
+                        <label class="card car-card rounded-3" for="car13">
+                            <img src="../assets/images/transit-custom.png" id="car13Image" class="card-img-top" alt="Ford Transit Custom" loading="lazy">
+                            <span class="card-body">
+                                <span class="badge car-badge">Van</span>
+                                <span class="car-name">Ford Transit Custom</span>
+                                <small class="text-muted d-block">or similar</small>
+                                <span class="car-price">&euro;70<small>/day</small></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="col-sm-6 col-xl-4 car-option" data-type="van">
+                        <input type="radio" class="btn-check" name="car" id="car14" value="Volkswagen Multivan" data-price="95" required>
+                        <label class="card car-card rounded-3" for="car14">
+                            <img src="../assets/images/vw-multivan.webp" id="car14Image" class="card-img-top" alt="Volkswagen Multivan" loading="lazy">
+                            <span class="card-body">
+                                <span class="badge car-badge">Minivan</span>
+                                <span class="car-name">Volkswagen Multivan</span>
+                                <small class="text-muted d-block">or similar</small>
+                                <span class="car-price">&euro;95<small>/day</small></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="col-sm-6 col-xl-4 car-option" data-type="small">
+                        <input type="radio" class="btn-check" name="car" id="car15" value="Ford Fiesta" data-price="32" required>
+                        <label class="card car-card rounded-3" for="car15">
+                            <img src="../assets/images/ford-fiesta.webp" id="car15Image" class="card-img-top" alt="Ford Fiesta" loading="lazy">
+                            <span class="card-body">
+                                <span class="badge car-badge">Economy</span>
+                                <span class="car-name">Ford Fiesta</span>
+                                <small class="text-muted d-block">or similar</small>
+                                <span class="car-price">&euro;32<small>/day</small></span>
+                            </span>
+                        </label>
+                    </div>
+
+
+                    </div>
+                    <div class="invalid-feedback" id="carError"></div>
+                    </section>
+
+    <section class="form-box rounded-4 shadow-sm">
+        <h2 class="h4"><span class="step-number rounded-circle">3</span> Extras</h2>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="form-check extra-box rounded-3">
+                    <input class="form-check-input" type="checkbox" id="extraGps" data-price="22">
+                    <label class="form-check-label" for="extraGps">GPS Navigation (&euro;22/rental)</label>
+                </div>
+            </div>
+
+
+            <div class="col-md-6">
+                    <div class="form-check extra-box rounded-3">
+                        <input class="form-check-input" type="checkbox" id="extraSeat" data-price="50">
+                        <label class="form-check-label" for="extraSeat">Child seat (&euro;50/rental)</label>
+                    </div>
+                </div>
+
+            <div class="col-md-6">
+                    <div class="form-check extra-box rounded-3">
+                        <input class="form-check-input" type="checkbox" id="extraInsurance" data-price="49">
+                        <label class="form-check-label" for="extraInsurance">SuperCover (&euro;49/rental)</label>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6">
+                    <div class="form-check extra-box rounded-3">
+                        <input class="form-check-input" type="checkbox" id="extraDriver" data-price="12">
+                        <label class="form-check-label" for="extraDriver">Additional Driver (&euro;12/rental)</label>
+                    </div>
+                </div>
+        </div>
+
+        </section>
+
+        
+
+        <section class="form-box rounded-4 shadow-sm">
+                    <h2 class="h4"><span class="step-number rounded-circle">4</span> Driver Details</h2>
+                    
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label for="firstName" class="form-label">First Name <span class="required">*</span></label>
+                            <input type="text" id="firstName" class="form-control" placeholder="e.g. John" required>
+                            <div class="invalid-feedback" id="firstNameError"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="lastName" class="form-label">Last Name <span class="required">*</span></label>
+                            <input type="text" id="lastName" class="form-control" placeholder="e.g. Doe" required>
+                            <div class="invalid-feedback" id="lastNameError"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email address <span class="required">*</span></label>
+                            <input type="email" id="email" class="form-control" placeholder="e.g. johndoe@gmail.com" required>
+                            <div class="invalid-feedback" id="emailError"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label">Phone number <span class="required">*</span></label>
+                            <input type="tel" id="phone" class="form-control" placeholder="e.g 083 123 4567" pattern="[0-9 +]{9,15}" required>
+                            <div class="invalid-feedback" id="phoneError"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="age" class="form-label">Driver age <span class="required">*</span></label>
+                            <select id="age" class="form-select" required> <option value="">Select age</option>
+                            <option value="21">21</option>
+                            <option value="22">22</option>
+                            <option value="23">23</option>
+                            <option value="24">24</option>
+                            <option value="25">25</option>
+                            <option value="26">26</option>
+                            <option value="27">27</option>
+                            <option value="28">28</option>
+                            <option value="29">29</option>
+                            <option value="30">30+</option>
+                        </select>
+                            <div class="form-text">Drivers must be between 21 to 30+</div>
+                            <div class="invalid-feedback" id="ageError"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="terms" required>
+                                <label class="form-check-label" for="terms">By submitting this reservation you confirm that you understand and accept the Rental Terms, Qualifications and Requirements, Reservation Terms and Conditions and have read the Important Information and agree to Capefurma's Privacy Policy. <span class="required">*</span></label>
+                                <div class="invalid-feedback" id="termsError"></div>
+                            </div>
+                        </div>
+                        </div>
+
+                        
+
+        </section>
+
+        <section class="form-box requirements rounded-4 shadow-sm">
+            <h2 class="h5">Rental Car Requirements</h2>
+            <ul>
+                <li>A full driving licence held for at least 2 years.</li>
+                <li>Drivers must be 21 or older. Drivers under 25 , pay a young driver fee.</li>
+                <li>The credit card must be in the main driver's name. Payment can be cash/credit card.</li>
+                <li>A passport or National ID card is required for foreing drivers.</li>
+            </ul>
+        </section>
+        
+    </div>
+
+    <div class="col-lg-4">
+                        <aside class="card summary-card rounded-4 shadow sticky-lg-top">
+                            <div class="card-header">Your booking</div>
+                            <div class="card-body">
+
+                                <p class="mb-1"><strong id="summaryCar">No car selected yet</strong></p>
+                                <p class="small text-muted mb-1" id="summaryPickup">Pick-up:  </p>
+                                <p class="small text-muted mb-1" id="summaryDroppoint">Drop-off:  </p>
+                                <p class="d-flex justify-content-between mb-1">
+                                    <span>Days</span>
+                                    <span id="summaryDays">-</span>
+                                </p>
+
+                            <hr>
+                                <ul class="list-unstyled price-list" id="summaryLines"></ul>
+                            <hr>
+
+                            <p class="h4 d-flex justify-content-between">
+                                <span>Total</span>
+                                <span id="summaryTotal">&euro;0</span>
+                            </p>
+
+                            <button type="submit" class="btn btn-book mt-2">Book now</button>
+                            </div>
+                        </aside>
+                    </div>
+
+    </div>
+    </div>
+            </form>
+
+        <section id="thanksMessage" class="container my-5">
+            <div class="form-box rounded-4 shadow-sm text-center">
+                <h2>Thank you, <span id="thanksName"></span>!</h2>
+                <p class="lead">Your booking number is <strong id="bookingNumber"></strong></p>
+                <p id="thanksDetails"></p>
+                <p>You will receive the confirmation to <strong id="thanksEmail"></strong> shortly.</p>
+                <a href="../index.html" class="btn btn-book mt-3">Back to home</a>
+            </div>
+        </section>
+        </main>
+        <footer class="d-flex flex-wrap justify-content-between align-items=center py-3 mt-4 border-top" id="footer-bg-colour">
+            <div class="col-md-4 d-flex align-items-center ms-3">
+                <span class="mb-3 mb-md-0 pagecolour">&copy; 2026 Capefurma</span>
+                </div>
+            </footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="../js/booking.js"></script>
+    </body>
+
+
 </html>
