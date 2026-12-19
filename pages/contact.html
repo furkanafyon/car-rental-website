@@ -20,7 +20,7 @@
     <header>
       <nav class="navbar navbar-expand-lg d-flex flex-row mb-3" id="navcolour">
         <div class="container-fluid">
-          <a class="navbar-brand pagecolour" href="../index.html">Car Rental</a>
+          <a class="navbar-brand pagecolour" href="../index.html">Capefurma</a>
           <button
             class="navbar-toggler"
             type="button"
@@ -34,15 +34,13 @@
           </button>
           <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
             <div class="navbar-nav">
-              <a
-                class="nav-link pagecolour"
-                aria-current="page"
-                href="../index.html"
-                >Home</a
-              >
+              <a class="nav-link pagecolour" href="../index.html">Home</a>
               <a class="nav-link pagecolour" href="./cars.html">Cars</a>
               <a class="nav-link pagecolour" href="./book.html">Book</a>
-              <a class="nav-link pagecolour" href="./contact.html"
+              <a
+                class="nav-link pagecolour active"
+                aria-current="page"
+                href="./contact.html"
                 >Contact Us</a
               >
             </div>
@@ -58,7 +56,7 @@
             <h3 class="fw-bold">Contact Us</h3>
             <p class="fw-bold">Make an enquiry and we will reply in no time</p>
             <!-- The form -->
-            <form id="form" class="p-5">
+            <form id="form" class="p-5 form-box rounded-4 shadow-sm">
               <!-- name input -->
               <div class="formField">
                 <label for="nameInput" class="form-label fw-bold">Name *</label>
@@ -171,7 +169,7 @@
                 role="alert"
                 id="success-alert"
               >
-                Thank your for your enquiry. A member of our team will assist
+                Thank you for your enquiry. A member of our team will assist
                 you as soon as possible
               </div>
             </form>
@@ -181,7 +179,7 @@
         </div>
         <div class="col-12 col-lg-6 p-5">
           <!-- FAQ Section -->
-          <div class="card contact-card mb-3">
+          <div class="card contact-card mb-3 rounded-4 shadow-sm">
             <div class="card-body">
               <h3 class="mb-5">Reception</h3>
               <ul class="contact-details-list">
@@ -192,7 +190,7 @@
             </div>
           </div>
           <div>
-            <div class="card contact-card mb-3">
+            <div class="card contact-card mb-3 rounded-4 shadow-sm">
               <div class="card-body">
                 <h3 class="mb-5">Breakdown Assistance</h3>
                 <ul class="contact-details-list">
@@ -204,7 +202,7 @@
             </div>
           </div>
           <div>
-            <div class="card contact-card mb-3">
+            <div class="card contact-card mb-3 rounded-4 shadow-sm">
               <div class="card-body">
                 <h3 class="mb-5">Opening Hours</h3>
                 <ul>
@@ -265,14 +263,14 @@
       aria-hidden="true"
     >
       <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
+        <div class="modal-content rounded-4 overflow-hidden border-0">
           <div class="modal-header">
             <h1 class="modal-title fs-5" id="submit-modal-title">
               Please confirm query details:
             </h1>
             <button
               type="button"
-              class="btn-close"
+              class="btn-close btn-close-white"
               data-bs-dismiss="modal"
               aria-label="Close"
             ></button>
