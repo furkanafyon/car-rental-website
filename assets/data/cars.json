@@ -9,7 +9,7 @@
     "status": "rented",
     "rentedDate": "2026-11-14",
     "returnDate": "2026-11-21",
-    "image": "toyota-corolla.jpg",
+    "image": "toyota-hybrid-hatchback.webp",
     "imageAlt": "Silver Toyota Corolla Hybrid hatchback parked on a city street",
     "featured": true
   },
@@ -23,7 +23,7 @@
     "status": "available",
     "rentedDate": null,
     "returnDate": null,
-    "image": "volkswagen-golf.jpg",
+    "image": "vw-golf.jpg",
     "imageAlt": "Blue Volkswagen Golf hatchback viewed from the front",
     "featured": false
   },
@@ -37,7 +37,7 @@
     "status": "rented",
     "rentedDate": "2026-11-17",
     "returnDate": "2026-11-20",
-    "image": "ford-fiesta.jpg",
+    "image": "ford-fiesta.webp",
     "imageAlt": "Red Ford Fiesta small hatchback on a residential road",
     "featured": false
   },
@@ -51,7 +51,7 @@
     "status": "available",
     "rentedDate": null,
     "returnDate": null,
-    "image": "toyota-chr.jpg",
+    "image": "toyota-chr-2.jpg",
     "imageAlt": "White Toyota C-HR compact SUV with a black roof",
     "featured": true
   },
@@ -65,7 +65,7 @@
     "status": "rented",
     "rentedDate": "2026-11-10",
     "returnDate": "2026-11-24",
-    "image": "hyundai-tucson.jpg",
+    "image": "hyundai-tucson2.jpeg",
     "imageAlt": "Dark grey Hyundai Tucson SUV on a countryside road",
     "featured": false
   },
@@ -79,7 +79,7 @@
     "status": "available",
     "rentedDate": null,
     "returnDate": null,
-    "image": "kia-sportage.jpg",
+    "image": "kia-sportage.webp",
     "imageAlt": "Green Kia Sportage SUV parked beside a lake",
     "featured": false
   },
@@ -93,7 +93,7 @@
     "status": "rented",
     "rentedDate": "2026-11-18",
     "returnDate": "2026-11-22",
-    "image": "bmw-3-series.jpg",
+    "image": "bmw320i.jpeg",
     "imageAlt": "Black BMW 3 Series saloon in front of a modern office building",
     "featured": true
   },
@@ -107,7 +107,7 @@
     "status": "available",
     "rentedDate": null,
     "returnDate": null,
-    "image": "mercedes-a-class.jpg",
+    "image": "mercedes-benz-a180.png",
     "imageAlt": "White Mercedes-Benz A-Class hatchback on a city street at night",
     "featured": false
   },
@@ -121,7 +121,7 @@
     "status": "rented",
     "rentedDate": "2026-11-12",
     "returnDate": "2026-11-26",
-    "image": "audi-q5.jpg",
+    "image": "audi-q5-quatro.png",
     "imageAlt": "Grey Audi Q5 luxury SUV driving on a mountain road",
     "featured": true
   },
@@ -135,7 +135,7 @@
     "status": "available",
     "rentedDate": null,
     "returnDate": null,
-    "image": "tesla-model-3.jpg",
+    "image": "tesla-model3.png",
     "imageAlt": "Red Tesla Model 3 electric saloon at a charging station",
     "featured": true
   },
@@ -149,7 +149,7 @@
     "status": "rented",
     "rentedDate": "2026-11-16",
     "returnDate": "2026-11-23",
-    "image": "volkswagen-id4.jpg",
+    "image": "vw-id4.png",
     "imageAlt": "Light blue Volkswagen ID.4 electric SUV in a car park",
     "featured": false
   },
@@ -163,7 +163,7 @@
     "status": "available",
     "rentedDate": null,
     "returnDate": null,
-    "image": "nissan-leaf.jpg",
+    "image": "nissanleaf.png",
     "imageAlt": "White Nissan Leaf electric hatchback plugged into a charger",
     "featured": false
   },
@@ -177,7 +177,7 @@
     "status": "rented",
     "rentedDate": "2026-11-19",
     "returnDate": "2026-11-21",
-    "image": "ford-mustang.jpg",
+    "image": "mustang-convertible.jpg",
     "imageAlt": "Yellow Ford Mustang convertible with the roof down on a coastal road",
     "featured": true
   },
@@ -191,7 +191,7 @@
     "status": "available",
     "rentedDate": null,
     "returnDate": null,
-    "image": "ford-transit-custom.jpg",
+    "image": "transit-custom.png",
     "imageAlt": "White Ford Transit Custom van with side door open",
     "featured": false
   },
@@ -205,7 +205,7 @@
     "status": "rented",
     "rentedDate": "2026-11-15",
     "returnDate": "2026-11-29",
-    "image": "volkswagen-multivan.jpg",
+    "image": "vw-multivan.webp",
     "imageAlt": "Silver Volkswagen Multivan people carrier parked outside a hotel",
     "featured": false
   }
