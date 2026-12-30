@@ -378,8 +378,11 @@ function validateSubject(query) {
 }
 
 function validateBookingRef(ref) {
-  if (ref.length != 10) {
-    bookingRefError.innerHTML = "Booking Reference must be 10 characters long";
+
+  const regex = /^CF-\d{5}$/
+  
+  if (!regex.test(ref)) {
+    bookingRefError.innerHTML = "Booking Reference must be in the format CF-XXXXX";
     return false;
   } else {
     bookingRefError.innerHTML = "";
